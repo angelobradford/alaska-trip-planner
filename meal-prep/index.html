@@ -217,16 +217,16 @@ nav.tabs .in{max-width:720px;margin:0 auto;display:grid;grid-template-columns:re
 /* ===================== Built-in recipe library =====================
    Each recipe is written for 4 adult servings and scaled to the household.
    Ingredient: [qty, unit, name, section]. Section codes:
-   P produce · M meat & seafood · D dairy & eggs · F frozen · G pantry aisle · B bakery · X basics you always have (not added to the list) */
+   P produce · M meat & seafood · D dairy & eggs · F frozen · G pantry aisle · B bakery · X seasoning: spices, oils, sauces (never counted toward the ingredient limit) */
 const LIB = [
 // ---------- Potato dinners ----------
 {id:"sausage-sheetpan",n:"Sheet-Pan Sausage & Potatoes",m:"dinner",s:"potato",a:10,t:35,p:24,how:"Sheet pan",
  i:[[2,"lb","Yukon gold potatoes","P"],[2,"pkg","smoked sausage (14 oz)","M"],[1,"lb","green beans","P"],[2,"tbsp","olive oil","X"],[1,"tbsp","Italian seasoning","X"]],
- st:["Heat oven to 425°F. Cut potatoes into 1-inch chunks and sausage into coins.","Toss potatoes with oil, seasoning and salt. Roast 15 min.","Add sausage and green beans to the pan. Roast 15–20 min more until the potatoes are crisp."],
+ st:["Heat oven to 425°F. Cut potatoes into 1-inch chunks and sausage into coins.","Toss potatoes with the oil and half the spice blend. Roast 15 min.","Add sausage and green beans with the rest of the spices. Roast 15–20 min more until the potatoes are crisp."],
  pre:"Cube the potatoes and keep them covered in cold water in the fridge (up to 2 days)."},
 {id:"baked-potato-bar",n:"Chili Baked Potato Bar",m:"dinner",s:"potato",a:15,t:25,p:38,how:"Microwave + skillet",
  i:[[5,"each","russet potatoes","P"],[1.5,"lb","lean ground beef","M"],[1,"can","chili beans (15 oz)","G"],[1,"cup","shredded cheddar","D"],[1,"cup","plain Greek yogurt","D"],[1,"head","broccoli","P"],[1,"tbsp","chili powder","X"]],
- st:["Pierce potatoes and microwave 12–15 min, turning once (or bake ahead).","Brown beef with chili powder and salt. Stir in beans and simmer 5 min.","Steam broccoli. Set out potatoes, chili, cheese, broccoli and yogurt (use it like sour cream) and let everyone build their own."],
+ st:["Pierce potatoes and microwave 12–15 min, turning once (or bake ahead).","Brown beef with the spice blend and salt. Stir in beans and simmer 5 min.","Steam broccoli. Set out potatoes, chili, cheese, broccoli and yogurt (use it like sour cream) and let everyone build their own."],
  pre:"Bake all the potatoes on prep day; reheat in the microwave 2 min each."},
 {id:"chicken-potato-sheetpan",n:"Garlic Chicken, Potatoes & Broccoli",m:"dinner",s:"potato",a:10,t:35,p:40,how:"Sheet pan",
  i:[[2,"lb","boneless chicken thighs","M"],[2,"lb","baby potatoes","P"],[2,"head","broccoli","P"],[2,"tbsp","olive oil","X"],[2,"tsp","garlic powder","X"]],
@@ -234,7 +234,7 @@ const LIB = [
  pre:"Halve potatoes and cut broccoli into florets; store in zip bags."},
 {id:"steak-bites",n:"Steak Bites & Smashed Potatoes",m:"dinner",s:"potato",a:20,t:30,p:41,how:"Skillet + oven",
  i:[[1.75,"lb","sirloin steak","M"],[2.5,"lb","baby potatoes","P"],[1,"lb","green beans","P"],[3,"tbsp","butter","X"],[1,"tsp","garlic powder","X"]],
- st:["Boil potatoes 12 min until tender. Smash flat on an oiled sheet pan and roast at 450°F for 15 min.","Cut steak into 1-inch cubes, season, and sear in a very hot skillet 2–3 min. Add butter and garlic at the end.","Sauté green beans in the same pan for 4 min."],
+ st:["Boil potatoes 12 min until tender. Smash flat on an oiled sheet pan and roast at 450°F for 15 min.","Cut steak into 1-inch cubes, toss with steak seasoning, and sear in a very hot skillet 2–3 min. Add butter, garlic and rosemary at the end.","Sauté green beans in the same pan for 4 min."],
  pre:"Boil the potatoes ahead; they smash and crisp even better cold."},
 {id:"breakfast-hash",n:"Sausage, Egg & Potato Hash",m:"dinner",s:"potato",a:20,t:25,p:31,how:"One skillet",
  i:[[1,"bag","frozen diced potatoes (28 oz)","F"],[1,"lb","breakfast sausage","M"],[10,"each","eggs","D"],[1,"cup","shredded cheddar","D"],[2,"each","bell peppers","P"]],
@@ -242,7 +242,7 @@ const LIB = [
  pre:"Brown the sausage ahead and refrigerate."},
 {id:"taco-potatoes",n:"Turkey Taco Stuffed Potatoes",m:"dinner",s:"potato",a:15,t:25,p:35,how:"Microwave + skillet",
  i:[[5,"each","russet potatoes","P"],[1.5,"lb","ground turkey","M"],[1,"cup","salsa","G"],[1,"cup","shredded cheddar","D"],[1,"cup","plain Greek yogurt","D"],[1,"tbsp","taco seasoning","X"]],
- st:["Microwave potatoes 12–15 min.","Brown turkey with taco seasoning; stir in salsa.","Split potatoes, fill with taco turkey, cheese and a spoon of yogurt."],
+ st:["Microwave potatoes 12–15 min.","Brown turkey with the taco spice blend; stir in salsa.","Split potatoes, fill with taco turkey, cheese and a spoon of yogurt."],
  pre:"Bake potatoes ahead; brown and season the turkey."},
 {id:"chicken-potato-soup",n:"Creamy Chicken Potato Soup",m:"dinner",s:"potato",a:15,t:30,p:33,how:"One pot",
  i:[[1,"each","rotisserie chicken","M"],[2.5,"lb","Yukon gold potatoes","P"],[1,"carton","chicken broth (32 oz)","G"],[1.5,"cup","cottage cheese","D"],[1,"cup","frozen peas","F"],[1,"tsp","garlic powder","X"]],
@@ -250,7 +250,7 @@ const LIB = [
  pre:"Shred the rotisserie chicken; dice potatoes into water."},
 {id:"pork-chops",n:"Pork Chops, Roast Potatoes & Green Beans",m:"dinner",s:"potato",a:15,t:35,p:39,how:"Sheet pan",
  i:[[2.5,"lb","boneless pork chops","M"],[2.5,"lb","baby potatoes","P"],[1,"lb","green beans","P"],[2,"tbsp","olive oil","X"],[1,"tbsp","seasoning salt","X"]],
- st:["Roast halved potatoes at 425°F for 15 min.","Season chops and add to the pan with green beans.","Roast 15–18 min until pork reaches 145°F. Rest 5 min."],
+ st:["Roast halved potatoes at 425°F for 15 min.","Rub chops with oil and the spice blend; add to the pan with green beans.","Roast 15–18 min until pork reaches 145°F. Rest 5 min."],
  pre:"Season chops and keep them in a zip bag in the fridge."},
 {id:"salmon-potatoes",n:"Lemon Salmon & Crispy Potatoes",m:"dinner",s:"potato",a:10,t:30,p:36,how:"Sheet pan",
  i:[[2,"lb","salmon fillets","M"],[2.5,"lb","baby potatoes","P"],[1,"bunch","asparagus","P"],[2,"each","lemons","P"],[2,"tbsp","olive oil","X"]],
@@ -258,7 +258,7 @@ const LIB = [
  pre:"Halve the potatoes; trim asparagus."},
 {id:"burger-bowls",n:"Burger Bowls with Oven Fries",m:"dinner",s:"potato",a:15,t:25,p:34,how:"Skillet + oven",
  i:[[1,"bag","frozen fries (32 oz)","F"],[2,"lb","lean ground beef","M"],[1,"head","romaine","P"],[1,"cup","shredded cheddar","D"],[1,"jar","dill pickles","G"]],
- st:["Bake fries per bag directions.","Brown beef in large crumbles; season with salt and pepper.","Build bowls: lettuce, fries, beef, cheese, pickles, mustard."],
+ st:["Bake fries per bag directions.","Brown beef in large crumbles with the steak seasoning and onion powder. Stir mustard with a splash of pickle juice for burger sauce.","Build bowls: lettuce, fries, beef, cheese, pickles, mustard."],
  pre:"Chop lettuce and keep it in a towel-lined container."},
 {id:"sweet-potato-hash",n:"Chicken Sausage & Sweet Potato Skillet",m:"dinner",s:"potato",a:20,t:25,p:26,how:"One skillet",
  i:[[2.5,"lb","sweet potatoes","P"],[2,"pkg","chicken sausage (12 oz)","M"],[2,"each","bell peppers","P"],[1,"bag","baby spinach","P"],[2,"tbsp","olive oil","X"]],
@@ -266,7 +266,7 @@ const LIB = [
  pre:"Dice the sweet potatoes and peppers."},
 {id:"pot-roast",n:"Slow Cooker Pot Roast",m:"dinner",s:"potato",a:10,t:480,p:42,how:"Slow cooker",
  i:[[3,"lb","beef chuck roast","M"],[2.5,"lb","Yukon gold potatoes","P"],[1,"bag","baby carrots (1 lb)","P"],[1,"carton","beef broth (32 oz)","G"],[1,"each","yellow onion","P"]],
- st:["Season roast well and put it in the slow cooker.","Add halved potatoes, carrots, quartered onion and 2 cups broth.","Cook on LOW 8 hours. Shred and serve with the juices."],
+ st:["Rub roast with the spices, salt and pepper; put it in the slow cooker with the Worcestershire.","Add halved potatoes, carrots, quartered onion and 2 cups broth.","Cook on LOW 8 hours. Shred and serve with the juices."],
  pre:"Load everything into the crock insert the night before; start it in the morning."},
 {id:"ham-hashbrown-bake",n:"Ham & Cheese Hash Brown Bake",m:"dinner",s:"potato",a:10,t:50,p:33,how:"Oven",
  i:[[1,"bag","frozen shredded hash browns (30 oz)","F"],[1,"lb","diced ham","M"],[8,"each","eggs","D"],[1.5,"cup","shredded cheddar","D"],[1,"cup","milk","D"]],
@@ -283,7 +283,7 @@ const LIB = [
 // ---------- Rice ----------
 {id:"fajita-bowls",n:"Chicken Fajita Rice Bowls",m:"dinner",s:"rice",a:20,t:30,p:40,how:"Skillet",
  i:[[2,"lb","boneless chicken breasts","M"],[3,"each","bell peppers","P"],[1,"each","yellow onion","P"],[1.5,"cup","white rice","G"],[1,"cup","salsa","G"],[1,"tbsp","fajita seasoning","X"]],
- st:["Cook rice.","Slice chicken, peppers and onion; season and cook in a hot skillet 10–12 min.","Serve over rice with salsa."],
+ st:["Cook rice.","Slice chicken, peppers and onion; toss with oil and the fajita spice blend and cook in a hot skillet 10–12 min.","Serve over rice with salsa."],
  pre:"Cook a big batch of rice; slice peppers and onions."},
 {id:"beef-broccoli",n:"Beef & Broccoli",m:"dinner",s:"rice",a:20,t:25,p:38,how:"Skillet",
  i:[[1.75,"lb","flank steak","M"],[2,"head","broccoli","P"],[0.33,"cup","low-sodium soy sauce","G"],[1.5,"cup","white rice","G"],[1,"tbsp","garlic powder","X"],[1,"tbsp","cornstarch","X"]],
@@ -295,7 +295,7 @@ const LIB = [
  pre:"Cook rice; brown pork ahead if you like."},
 {id:"turkey-rice-skillet",n:"Turkey Taco Rice Skillet",m:"dinner",s:"rice",a:10,t:30,p:34,how:"One skillet",
  i:[[1.5,"lb","ground turkey","M"],[1,"can","black beans (15 oz)","G"],[1,"cup","salsa","G"],[1,"cup","white rice","G"],[1,"cup","shredded cheddar","D"],[1,"tbsp","taco seasoning","X"]],
- st:["Brown turkey with taco seasoning.","Add rice, beans, salsa and 2 cups water. Cover and simmer 20 min.","Top with cheese and cover until melted."],
+ st:["Brown turkey with the taco spice blend.","Add rice, beans, salsa and 2 cups water. Cover and simmer 20 min.","Top with cheese and cover until melted."],
  pre:"Nothing needed: this one is fast as is."},
 // ---------- Pasta ----------
 {id:"meat-sauce",n:"Protein Pasta with Meat Sauce",m:"dinner",s:"pasta",a:10,t:25,p:42,how:"One pot + skillet",
@@ -308,12 +308,12 @@ const LIB = [
  pre:"Assemble the night before; bake 30 min from cold."},
 {id:"chicken-pesto-pasta",n:"Chicken Pesto Pasta",m:"dinner",s:"pasta",a:15,t:20,p:40,how:"One pot + skillet",
  i:[[2,"lb","boneless chicken breasts","M"],[1,"box","protein pasta (14 oz)","G"],[1,"jar","basil pesto (6 oz)","G"],[1,"cup","frozen peas","F"],[0.5,"cup","grated parmesan","D"]],
- st:["Boil pasta; add peas for the last 2 min.","Season and cook diced chicken 8 min.","Toss everything with pesto and parmesan."],
+ st:["Boil pasta; add peas for the last 2 min.","Toss diced chicken with oil, Italian seasoning, garlic powder and pepper flakes; cook 8 min.","Toss everything with pesto and parmesan."],
  pre:"Dice and season the chicken."},
 // ---------- Grains ----------
 {id:"quinoa-burrito-bowls",n:"Chicken Quinoa Burrito Bowls",m:"dinner",s:"grain",a:15,t:25,p:42,how:"One pot + skillet",
  i:[[2,"lb","boneless chicken breasts","M"],[1.5,"cup","quinoa","G"],[1,"can","black beans (15 oz)","G"],[1,"cup","salsa","G"],[1,"cup","shredded cheddar","D"],[1,"tbsp","taco seasoning","X"]],
- st:["Rinse and cook quinoa 15 min.","Season and cook chicken; dice.","Build bowls with beans, salsa and cheese."],
+ st:["Rinse and cook quinoa 15 min.","Toss chicken with oil and the burrito spice blend; cook and dice.","Build bowls with beans, salsa and cheese."],
  pre:"Cook the quinoa and chicken ahead; bowls come together in 5 min."},
 {id:"farro-bowls",n:"Greek Farro Chicken Bowls",m:"dinner",s:"grain",a:15,t:30,p:38,how:"One pot + sheet pan",
  i:[[2,"lb","boneless chicken thighs","M"],[1.5,"cup","farro","G"],[1,"each","cucumber","P"],[1,"pint","cherry tomatoes","P"],[0.75,"cup","crumbled feta","D"],[1,"tbsp","dried oregano","X"]],
@@ -346,8 +346,52 @@ const LIB = [
  pre:"Mix the whole batch the night before."}
 ];
 
-const SECTIONS = {P:"Produce",M:"Meat & seafood",D:"Dairy & eggs",F:"Frozen",G:"Pantry aisle",B:"Bakery",S:"Snacks",H:"Household",X:"Basics"};
-const SECTION_ORDER = ["P","M","D","B","F","G","S","H"];
+
+/* ===================== Seasoning blends =====================
+   Per 4 servings, scaled like everything else. Seasonings, oils and sauces like soy sauce
+   never count toward the ingredient limit. Blends are mixed from plain spices so there is
+   no hidden sugar (store taco and fajita packets often have it). */
+const ST = [0,"to taste"];
+const SEASON = {
+ "sausage-sheetpan":[[2,"tbsp","olive oil"],[1,"tbsp","Italian seasoning"],[1,"tsp","smoked paprika"],[1,"tsp","garlic powder"],[1,"tsp","onion powder"],[...ST,"salt & black pepper"]],
+ "baked-potato-bar":[[1,"tbsp","chili powder"],[1,"tsp","ground cumin"],[1,"tsp","smoked paprika"],[1,"tsp","garlic powder"],[2,"tbsp","butter"],[...ST,"salt & black pepper"]],
+ "chicken-potato-sheetpan":[[3,"tbsp","olive oil"],[2,"tsp","garlic powder"],[1,"tsp","onion powder"],[1,"tsp","smoked paprika"],[1,"tsp","dried thyme"],[0.25,"tsp","red pepper flakes"],[...ST,"salt & black pepper"]],
+ "steak-bites":[[1,"tbsp","Montreal steak seasoning"],[3,"tbsp","butter"],[1,"tbsp","minced garlic (jar)"],[1,"tsp","dried rosemary"],[2,"tbsp","olive oil"],[...ST,"salt"]],
+ "breakfast-hash":[[1,"tsp","smoked paprika"],[1,"tsp","garlic powder"],[1,"tsp","onion powder"],[...ST,"hot sauce, to serve"],[...ST,"salt & black pepper"]],
+ "taco-potatoes":[[1,"tbsp","chili powder"],[2,"tsp","ground cumin"],[1,"tsp","smoked paprika"],[1,"tsp","garlic powder"],[1,"tsp","onion powder"],[0.5,"tsp","dried oregano"],[...ST,"salt"]],
+ "chicken-potato-soup":[[2,"tbsp","butter"],[1,"tsp","garlic powder"],[1,"tsp","onion powder"],[1,"tsp","dried thyme"],[1,"each","bay leaf"],[...ST,"salt & black pepper"]],
+ "pork-chops":[[2,"tbsp","olive oil"],[2,"tsp","smoked paprika"],[1,"tsp","garlic powder"],[1,"tsp","onion powder"],[1,"tsp","dried thyme"],[...ST,"salt & black pepper"]],
+ "salmon-potatoes":[[3,"tbsp","olive oil"],[1,"tsp","lemon pepper"],[1,"tsp","garlic powder"],[1,"tsp","dried dill"],[...ST,"salt"]],
+ "burger-bowls":[[1,"tbsp","Montreal steak seasoning"],[1,"tsp","onion powder"],[1,"tsp","garlic powder"],[2,"tbsp","yellow mustard"],[...ST,"salt"]],
+ "sweet-potato-hash":[[3,"tbsp","olive oil"],[1,"tsp","smoked paprika"],[1,"tsp","ground cumin"],[1,"tsp","garlic powder"],[0.5,"tsp","chili powder"],[...ST,"salt & black pepper"]],
+ "pot-roast":[[1,"tbsp","garlic powder"],[1,"tbsp","onion powder"],[1,"tsp","dried thyme"],[1,"tsp","dried rosemary"],[2,"tbsp","Worcestershire sauce"],[...ST,"salt & black pepper"]],
+ "ham-hashbrown-bake":[[1,"tsp","garlic powder"],[1,"tsp","onion powder"],[0.5,"tsp","dry mustard"],[0.5,"tsp","smoked paprika"],[...ST,"salt & black pepper"]],
+ "bbq-chicken-potatoes":[[2,"tsp","smoked paprika"],[1,"tsp","chili powder"],[1,"tsp","garlic powder"],[1,"tsp","onion powder"],[2,"tbsp","butter"],[...ST,"salt"]],
+ "greek-chicken-potatoes":[[3,"tbsp","olive oil"],[1,"tbsp","dried oregano"],[2,"tsp","garlic powder"],[1,"tsp","onion powder"],[1,"tsp","dried dill"],[...ST,"salt & black pepper"]],
+ "fajita-bowls":[[2,"tbsp","olive oil"],[2,"tsp","chili powder"],[2,"tsp","ground cumin"],[1,"tsp","smoked paprika"],[1,"tsp","garlic powder"],[1,"tsp","onion powder"],[...ST,"salt"]],
+ "beef-broccoli":[[0.33,"cup","low-sodium soy sauce"],[1,"tbsp","minced garlic (jar)"],[1,"tsp","ground ginger"],[1,"tbsp","sesame oil"],[1,"tbsp","rice vinegar"],[1,"tbsp","cornstarch"],[0.25,"tsp","red pepper flakes"]],
+ "egg-roll-bowl":[[0.33,"cup","low-sodium soy sauce"],[1,"tbsp","minced garlic (jar)"],[1,"tsp","ground ginger"],[1,"tbsp","sesame oil"],[1,"tbsp","rice vinegar"],[...ST,"sriracha, to serve"]],
+ "turkey-rice-skillet":[[1,"tbsp","chili powder"],[2,"tsp","ground cumin"],[1,"tsp","garlic powder"],[1,"tsp","onion powder"],[0.5,"tsp","dried oregano"],[...ST,"salt"]],
+ "meat-sauce":[[2,"tsp","Italian seasoning"],[1,"tsp","garlic powder"],[1,"tsp","onion powder"],[0.25,"tsp","red pepper flakes"],[...ST,"salt & black pepper"]],
+ "baked-ziti":[[2,"tsp","Italian seasoning"],[1,"tsp","garlic powder"],[1,"tsp","onion powder"],[...ST,"salt & black pepper"]],
+ "chicken-pesto-pasta":[[1,"tbsp","olive oil"],[1,"tsp","Italian seasoning"],[1,"tsp","garlic powder"],[0.25,"tsp","red pepper flakes"],[...ST,"salt & black pepper"]],
+ "quinoa-burrito-bowls":[[1,"tbsp","olive oil"],[2,"tsp","chili powder"],[2,"tsp","ground cumin"],[1,"tsp","smoked paprika"],[1,"tsp","garlic powder"],[0.5,"tsp","dried oregano"],[...ST,"salt"]],
+ "farro-bowls":[[3,"tbsp","olive oil"],[1,"tbsp","dried oregano"],[2,"tbsp","red wine vinegar"],[1,"tsp","garlic powder"],[...ST,"salt & black pepper"]],
+ "beef-barley-soup":[[1,"tbsp","olive oil"],[1,"tsp","garlic powder"],[1,"tsp","dried thyme"],[1,"tbsp","Worcestershire sauce"],[2,"each","bay leaf"],[...ST,"salt & black pepper"]],
+ "egg-potato-bake":[[0.5,"tsp","garlic powder"],[0.5,"tsp","onion powder"],[0.5,"tsp","smoked paprika"],[...ST,"salt & black pepper"]],
+ "yogurt-bowls":[[1,"tsp","ground cinnamon"],[1,"tsp","vanilla extract"]],
+ "breakfast-burritos":[[1,"tsp","garlic powder"],[1,"tsp","onion powder"],[1,"tsp","smoked paprika"],[...ST,"hot sauce, to serve"],[...ST,"salt & black pepper"]],
+ "egg-muffins":[[0.5,"tsp","garlic powder"],[0.5,"tsp","onion powder"],[0.25,"tsp","black pepper"],[...ST,"salt"]],
+ "protein-oats":[[1,"tsp","ground cinnamon"],[1,"tsp","vanilla extract"],[...ST,"pinch of salt"]]
+};
+LIB.forEach(r=>{ const b=SEASON[r.id]; if(!b) return;
+  r.i = r.i.filter(x=>x[3]!=="X" && !/soy sauce/i.test(x[2])).concat(b.map(([q,u,n])=>[q,u,n,"X"])); });
+/* Things that are seasoning, not an ingredient. Used for recipes you add yourself. */
+const SEASON_RE=/^(salt|.*pepper$|black pepper|olive oil|.*oil$|butter|.*powder|.*seasoning|dried .*|ground .*|.*paprika|.*flakes|minced garlic.*|garlic salt|soy sauce|low-sodium soy sauce|.*vinegar|hot sauce|sriracha|.*mustard|worcestershire.*|vanilla.*|.*extract|bay lea.*|cornstarch|lemon pepper|cinnamon|cumin|oregano|thyme|rosemary|dill|basil|parsley|ginger|nutmeg)$/i;
+function isPlainSpice(name){ return !/salt|pepper$|to serve|pinch/i.test(name) || /lemon pepper|flakes/i.test(name); }
+
+const SECTIONS = {P:"Produce",M:"Meat & seafood",D:"Dairy & eggs",F:"Frozen",G:"Pantry aisle",B:"Bakery",S:"Snacks",H:"Household",X:"Spices & seasonings"};
+const SECTION_ORDER = ["P","M","D","B","F","G","X","S","H"];
 const STARCH = {potato:"Potato",rice:"Rice",pasta:"Pasta",grain:"Grain",none:"No starch"};
 const DAYN = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
 const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
@@ -374,7 +418,7 @@ try{ const v=localStorage.getItem("family-kitchen.store"); if(v) ui.store=v; }ca
 function setStoreView(id){ ui.store=id; try{ localStorage.setItem("family-kitchen.store",id); }catch(e){} }
 
 function clone(o){return o==null?o:JSON.parse(JSON.stringify(o))}
-function emptyTrip(){return {need:{},have:{},checked:{},qty:{},extras:[],keep:{},bought:{}}}
+function emptyTrip(){return {need:{},have:{},checked:{},qty:{},extras:[],keep:{},bought:{},spice:{}}}
 function uid(){return Math.random().toString(36).slice(2,10)}
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function norm(s){return String(s).toLowerCase().replace(/\(.*?\)/g,"").replace(/\s+/g," ").trim()}
@@ -469,6 +513,7 @@ const save = {
 function allRecipes(){ return [...LIB, ...Object.entries(S.recipes).map(([id,r])=>({...r,id,custom:true}))]; }
 function recipe(id){ return allRecipes().find(r=>r.id===id); }
 function ingCount(r){ return r.i.filter(x=>x[3]!=="X").length; }
+function spiceCount(r){ return r.i.filter(x=>x[3]==="X").length; }
 function avoidHits(r){
   const av=(S.settings.avoid||[]).map(norm).filter(Boolean);
   const hits=[]; r.i.forEach(x=>{ const n=norm(x[2]); av.forEach(a=>{ if(n.includes(a)||norm(r.n).includes(a)) if(!hits.includes(a)) hits.push(a); }); });
@@ -576,7 +621,7 @@ function planMeals(){
   return out;
 }
 function buildList(){
-  const rows=new Map(); const basics=new Set();
+  const rows=new Map(); const basics=new Set(); const spices=new Map();
   const add=(name,qty,unit,sec,src,extra)=>{
     if(name.toLowerCase().trim()==="eggs"&&unit==="each"){ qty=qty/12; unit="dozen"; }
     const k=keyOf(name,unit);
@@ -587,7 +632,7 @@ function buildList(){
   };
   planMeals().forEach(({meal,r,date})=>{
     r.i.forEach(([q,u,name,sec])=>{
-      if(sec==="X"){ basics.add(name); return; }
+      if(sec==="X"){ basics.add(name); if(isPlainSpice(name)){ const k=norm(name); if(!spices.has(k)) spices.set(k,{name,meals:new Set()}); spices.get(k).meals.add(r.n); } return; }
       add(name,q*scale(),u,sec,DAYN[date.getDay()]+(meal==="breakfast"?" breakfast":""));
     });
   });
@@ -596,6 +641,7 @@ function buildList(){
     if(!need) return;
     add(s.name,s.qty,s.unit,s.sec,"usually "+fmtQty(s.qty)+unitLabel(s.unit,s.qty),{stapleId:id,snack:!!s.snack});
   });
+  spices.forEach((sp,k)=>{ if((S.trip.spice||{})[k]) add(sp.name,1,"each","X","spice rack"); });
   (S.trip.extras||[]).forEach(x=>add(x.name,x.qty,x.unit,x.sec,"added",{extraId:x.id}));
   const bought=S.trip.bought||{};
   const all=[...rows.values()].map(r=>{
@@ -604,7 +650,7 @@ function buildList(){
     return {...r,qty:q,done:!!S.trip.checked[r.key],store:storeOf(r.name,r.stapleId,ex)};
   });
   const list=all.filter(r=>!bought[r.key]);
-  return {list,basics:[...basics],boughtCount:all.length-list.length};
+  return {list,basics:[...basics],spices:[...spices.entries()].map(([k,v])=>({key:k,name:v.name,meals:[...v.meals]})).sort((a,b)=>a.name.localeCompare(b.name)),boughtCount:all.length-list.length};
 }
 function finishTrip(store){
   const {list}=buildList();
@@ -692,12 +738,12 @@ function render(){
   const kn=(S.settings.kitchenName||"").trim();
   document.title = kn || DEFAULT_TITLE;
   document.getElementById("hdr-eyebrow").textContent=(kn?kn+" · ":"")+`Cooking for ${S.settings.servings} · high protein · potato first`;
-  const {list,boughtCount}=buildList(); const left=list.filter(x=>!x.done).length;
+  const {list,boughtCount,spices}=buildList(); const left=list.filter(x=>!x.done).length;
   const badge=document.getElementById("shop-badge"); badge.hidden=!left; badge.textContent=left;
   if(Store.mode==="loading" || (Store.mode==="db" && !ready.plan && !Store.slow && !Store.err)){
     v.innerHTML=`<div class="card empty"><h2>Opening your kitchen…</h2><p class="muted">Your plan, grocery list and staples will appear here in a moment.</p></div>`; return;
   }
-  v.innerHTML = tab==="week"?viewWeek(): tab==="shop"?viewShop(list,boughtCount): tab==="recipes"?viewRecipes(): viewHome();
+  v.innerHTML = tab==="week"?viewWeek(): tab==="shop"?viewShop(list,boughtCount,spices): tab==="recipes"?viewRecipes(): viewHome();
 }
 
 function viewWeek(){
@@ -747,7 +793,7 @@ function viewWeek(){
   </section>`;
 }
 
-function viewShop(fullList,boughtCount){
+function viewShop(fullList,boughtCount,spices){
   if(ui.store!=="all" && !validStore(ui.store)) ui.store="all";
   const inStore=st=>ui.store==="all"||st===ui.store;
   const list=fullList.filter(x=>inStore(x.store));
@@ -778,7 +824,16 @@ function viewShop(fullList,boughtCount){
   const listHtml = !total ? `<div class="empty"><p class="muted">Your list is empty. Plan the week or mark staples as needed, and items appear here grouped by aisle.</p></div>`
    : SECTION_ORDER.filter(k=>groups[k]).map(k=>{ const g=groups[k].sort((a,b)=>(a.done-b.done)||a.name.localeCompare(b.name)); return `<div class="sect"><h3>${SECTIONS[k]}</h3>${g.map(row).join("")}</div>`; }).join("");
   const storeLabel = ui.store==="all" ? "" : storeName(ui.store)+" ";
-  return `${multi?storeBar:""}${pantry}
+  const spiceList=(spices||[]).filter(sp=>inStore(storeOf(sp.name)));
+  const needSp=spiceList.filter(sp=>(S.trip.spice||{})[sp.key]).length;
+  const spiceCard = !spiceList.length ? "" : `<details class="card" ${ui.spiceOpen?"open":""} id="spice-card">
+    <summary class="row between" style="cursor:pointer;list-style:none"><div><span class="eyebrow">Spice rack</span><h2>Seasonings this week</h2></div><span class="chip ${needSp?"warn":"ok"} num">${needSp?needSp+" to buy":spiceList.length+" used"}</span></summary>
+    <p class="small muted" style="margin:6px 0 0">Assumed on hand. Tap Need for anything that's running low and it goes on the list.</p>
+    <div style="margin-top:4px">${spiceList.map(sp=>{ const n=(S.trip.spice||{})[sp.key];
+      return `<div class="pantry-row"><div class="grow"><div class="iname">${esc(sp.name.charAt(0).toUpperCase()+sp.name.slice(1))}</div><div class="isrc">${esc(sp.meals.slice(0,3).join(" · "))}${sp.meals.length>3?" +"+(sp.meals.length-3):""}</div></div>
+      <div class="seg" role="group" aria-label="${esc(sp.name)}"><button class="${n?"on-need":""}" data-act="spice" data-id="${esc(sp.key)}" aria-pressed="${!!n}">Need</button><button class="${n?"":"on-have"}" data-act="spiceok" data-id="${esc(sp.key)}" aria-pressed="${!n}">Have</button></div></div>`;}).join("")}</div>
+  </details>`;
+  return `${multi?storeBar:""}${pantry}${spiceCard}
   <section class="card">
     <div class="row between wrap"><div><span class="eyebrow">${ui.store==="all"?"Shopping list":esc(storeName(ui.store))+" list"}</span><h2 class="num">${got} of ${total} in the cart</h2></div>
       <div class="row"><button class="btn" data-act="copy">${ICON.copy} Copy</button>
@@ -803,7 +858,7 @@ function viewRecipes(){
     return `<div class="rcard ${hits.length||hid?"blocked":""}">
       <div class="row between" style="align-items:flex-start"><button class="meal-name grow" data-act="open" data-id="${r.id}">${esc(r.n)}</button>
       <button class="icon-btn ${fav?"on":""}" data-act="fav" data-id="${r.id}" aria-label="Favorite" aria-pressed="${fav}" style="color:var(--star)">${fav?ICON.starOn:ICON.star}</button></div>
-      <div class="chips">${chipStarch(r.s)}<span class="chip">${ingCount(r)} ingredients</span><span class="chip">${r.p} g protein</span>${r.custom?'<span class="chip ok">Ours</span>':""}</div>
+      <div class="chips">${chipStarch(r.s)}<span class="chip">${ingCount(r)} ingredients</span><span class="chip">+${spiceCount(r)} seasonings</span><span class="chip">${r.p} g protein</span>${r.custom?'<span class="chip ok">Ours</span>':""}</div>
       <div class="rmeta">${fmtTime(r)} · ${esc(r.how)}</div>
       ${hits.length?`<div class="chips"><span class="chip warn">Kids skip: ${esc(hits.join(", "))}</span></div>`:""}
       ${hid?`<div class="chips"><span class="chip warn">Hidden from plans</span></div>`:""}
@@ -831,7 +886,7 @@ function viewHome(){
   <section class="card stack" style="gap:10px">
     <div><span class="eyebrow">Keep it quick</span><h2>Kitchen limits</h2></div>
     <div class="grid2">${stepper("maxIng",st.maxIng,"Max ingredients")}${stepper("maxActive",st.maxActive,"Max hands-on minutes")}</div>
-    <p class="small muted" style="margin:0">Ingredient counts skip basics you always have (oil, salt, spices, butter). Slow-cooker meals count only the hands-on minutes.</p>
+    <p class="small muted" style="margin:0">Seasonings don't count: spices, salt and pepper, oils, butter and sauces like soy sauce or mustard. Slow-cooker meals count only the hands-on minutes.</p>
   </section>
   <section class="card stack" style="gap:10px">
     <div class="row between"><div><span class="eyebrow">Starch mix</span><h2>Dinners per week</h2></div><span class="chip ${mixSum===7?"ok":"warn"} num">${mixSum} of 7</span></div>
@@ -881,17 +936,27 @@ function viewHome(){
 
 /* ===================== Sheets ===================== */
 function closeSheet(){ document.getElementById("sheet-root").innerHTML=""; }
+function spiceAmt(q,u){
+  if(!q) return "to taste";
+  if(u==="tsp" && q>=3){ q=q/3; u="tbsp"; }
+  if(u==="tbsp" && q>=4 && Math.abs(q/16*4-Math.round(q/16*4))<0.01){ q=q/16; u="cup"; }
+  const r=Math.round(q*4)/4 || Math.round(q*100)/100;
+  if(u==="each") return fmtQty(Math.ceil(q));
+  return fmtQty(r)+" "+u;
+}
 function openRecipe(id,meal,i){
   const r=recipe(id); if(!r) return;
   const hits=avoidHits(r); const hid=(S.settings.hidden||[]).includes(r.id);
   const sc=scale();
-  const ing=r.i.map(([q,u,n,sec])=>{ const qq=sec==="X"?q*sc:niceQty(q*sc,u); return `<div class="ing"><span class="amt">${fmtQty(Math.round(qq*100)/100)}${unitLabel(u,qq)}</span><span>${esc(n)}${sec==="X"?' <span class="small muted">(basics)</span>':""}</span></div>`;}).join("");
+  const ing=r.i.filter(x=>x[3]!=="X").map(([q,u,n])=>{ const qq=niceQty(q*sc,u); return `<div class="ing"><span class="amt">${fmtQty(qq)}${unitLabel(u,qq)}</span><span>${esc(n)}</span></div>`;}).join("");
+  const sea=r.i.filter(x=>x[3]==="X").map(([q,u,n])=>`<div class="ing"><span class="amt">${spiceAmt(q*sc,u)}</span><span>${esc(n)}</span></div>`).join("");
   const ws=S.plan?fromIso(S.plan.weekOf):weekStart();
   document.getElementById("sheet-root").innerHTML=`<div class="scrim" data-act="close"><div class="sheet" role="dialog" aria-modal="true" aria-label="${esc(r.n)}">
     <div class="row between" style="align-items:flex-start"><div class="grow"><span class="eyebrow">${esc(r.how)} · serves ${S.settings.servings}</span><h2 style="font-size:1.4rem">${esc(r.n)}</h2></div><button class="icon-btn" data-act="close" aria-label="Close">×</button></div>
-    <div class="chips">${chipStarch(r.s)}<span class="chip">${fmtTime(r)}</span><span class="chip">${r.p} g protein / serving</span><span class="chip">${ingCount(r)} ingredients</span></div>
+    <div class="chips">${chipStarch(r.s)}<span class="chip">${fmtTime(r)}</span><span class="chip">${r.p} g protein / serving</span><span class="chip">${ingCount(r)} ingredients + ${spiceCount(r)} seasonings</span></div>
     ${hits.length?`<div class="note">Contains something the kids skip: ${esc(hits.join(", "))}</div>`:""}
     <div><h3>Shopping amounts</h3><div style="margin-top:6px">${ing}</div></div>
+    ${sea?`<div><h3>Seasoning</h3><p class="small muted" style="margin:2px 0 4px">Doesn't count toward your ingredient limit. Mix the dry spices in a small bowl first, then use them wherever the steps say to season.</p><div>${sea}</div></div>`:""}
     <div><h3>Steps</h3><ol style="margin-top:6px">${r.st.map(s=>`<li>${esc(s)}</li>`).join("")}</ol></div>
     ${r.pre?`<div><h3>Prep ahead</h3><p style="margin:4px 0 0">${esc(r.pre)}</p></div>`:""}
     <div class="field"><label for="puton">Put on the plan</label>
@@ -910,7 +975,7 @@ function openNewRecipe(){
       <div class="field"><label for="nr-starch">Starch</label><select id="nr-starch">${Object.entries(STARCH).map(([k,v])=>`<option value="${k}">${v}</option>`).join("")}</select></div></div>
     <div class="grid2"><div class="field"><label for="nr-a">Hands-on minutes</label><input type="number" id="nr-a" value="20" min="0"></div>
       <div class="field"><label for="nr-p">Protein per serving (g)</label><input type="number" id="nr-p" value="30" min="0"></div></div>
-    <div class="field"><label for="nr-ing">Ingredients for 4 servings, one per line</label><textarea id="nr-ing" required placeholder="2 lb russet potatoes&#10;1.5 lb ground beef&#10;1 cup shredded cheddar"></textarea></div>
+    <div class="field"><label for="nr-ing">Ingredients for 4 servings, one per line. Spices, oils and sauces are recognized as seasoning and don't count.</label><textarea id="nr-ing" required placeholder="2 lb russet potatoes&#10;1.5 lb ground beef&#10;1 cup shredded cheddar&#10;1 tbsp chili powder&#10;1 tsp garlic powder"></textarea></div>
     <div class="field"><label for="nr-steps">Steps, one per line</label><textarea id="nr-steps" placeholder="Bake potatoes&#10;Brown beef&#10;Top and serve"></textarea></div>
     <div class="field"><label for="nr-pre">Prep ahead (optional)</label><input type="text" id="nr-pre" placeholder="Cube potatoes the night before"></div>
     <button class="btn primary">Save recipe</button>
@@ -952,6 +1017,8 @@ document.addEventListener("click",e=>{
     case "finish": if(armedBefore==="finish"){ ui.armed=null; finishTrip(ui.store); } else { ui.armed="finish"; render(); } break;
     case "fresh": if(armedBefore==="fresh"){ ui.armed=null; S.trip=emptyTrip(); save.trip(); toast("List cleared. It now shows everything for this week's meals and staples."); } else { ui.armed="fresh"; render(); } break;
     case "store": setStoreView(id); ui.armed=null; render(); break;
+    case "spice": S.trip.spice={...(S.trip.spice||{}),[id]:1}; ui.spiceOpen=true; save.trip(); break;
+    case "spiceok": { const sp={...(S.trip.spice||{})}; delete sp[id]; S.trip.spice=sp; ui.spiceOpen=true; save.trip(); break; }
     case "delstore": if(armedBefore==="delstore:"+id){ ui.armed=null; const st=S.settings; st.stores=st.stores.filter(x=>x.id!==id); if(st.defStore===id) st.defStore=st.stores[0]?st.stores[0].id:""; save.settings(); toast("Store removed. Its items moved to "+storeName(defaultStore())+"."); } else { ui.armed="delstore:"+id; render(); } break;
     case "copy": copyList(); break;
     case "starter": STARTER_STAPLES.forEach(([name,qty,unit,sec,every,snack,store])=>save.staple(uid(),{name,qty,unit,sec,every:!!every,snack:!!snack,store:validStore(store)||S.settings.defStore,hist:[]})); toast("Added "+STARTER_STAPLES.length+" starter staples. Edit them under Household."); break;
@@ -972,6 +1039,7 @@ document.addEventListener("click",e=>{
     default: render();
   }
 });
+document.addEventListener("toggle",e=>{ if(e.target.id==="spice-card") ui.spiceOpen=e.target.open; },true);
 document.addEventListener("change",e=>{
   const el=e.target; const act=el.dataset&&el.dataset.act;
   if(act==="prep"){ if(el.checked) S.prep[el.dataset.id]=1; else delete S.prep[el.dataset.id]; save.prep(); }
@@ -1008,7 +1076,7 @@ document.addEventListener("submit",e=>{
   if(f==="recipe"){
     const name=document.getElementById("nr-name").value.trim(); const ings=document.getElementById("nr-ing").value.split("\n").map(parseLine).filter(Boolean);
     if(!name||!ings.length){ toast("Add a name and at least one ingredient."); return; }
-    const basics=/^(salt|pepper|olive oil|oil|butter|garlic powder|.*seasoning|.*powder|dried .*)$/i;
+    const basics=SEASON_RE;
     const r={n:name,m:document.getElementById("nr-meal").value,s:document.getElementById("nr-starch").value,a:+document.getElementById("nr-a").value||20,
       t:+document.getElementById("nr-a").value||20,p:+document.getElementById("nr-p").value||0,how:"Family recipe",
       i:ings.map(x=>[x.qty,x.unit,x.name,basics.test(x.name)?"X":x.sec]),st:document.getElementById("nr-steps").value.split("\n").map(s=>s.trim()).filter(Boolean),
